@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Площадь Регистан (Самарканд, Узбекистан) — Контрольная работа</title>
+  <meta name="description" content="Интерактивный проект-исследование о площади Регистан в Самарканде: архитектура трёх медресе, биографии великих правителей и учёных, фотогалерея и викторина.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Декоративная верхняя навигация -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="На главную">
+        <span class="brand-emblem" aria-hidden="true">✦</span>
+        <span class="brand-text">
+          <strong>РЕГИСТАН</strong>
+          <small>Самарканд · Узбекистан</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Разделы проекта">
+        <a href="#about">О площади</a>
+        <a href="#madrasahs">Три медресе</a>
+        <a href="#secrets">Секреты</a>
+        <a href="#biographies">Биографии</a>
+        <a href="#timeline">Хронология</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#quiz">Мини-тест</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-icon btn-icon-gold" id="presentBtn" title="Открыть режим презентации для защиты работы" aria-label="Режим презентации">
+          📽 Презентация
+        </button>
+        <button class="btn-icon" id="printBtn" title="Распечатать конспект" aria-label="Распечатать конспект">
+          🖨 Печать
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+      <div class="hero-media">
+        <img src="images/registan-day.jpg" alt="Площадь Регистан в Самарканде днём" class="hero-img active" id="heroDayImg">
+        <img src="images/registan-night.jpg" alt="Площадь Регистан в Самарканде ночью с подсветкой" class="hero-img" id="heroNightImg">
+        <div class="hero-stars" id="heroStars" aria-hidden="true"></div>
+        <div class="hero-overlay"></div>
+        <div class="girih-pattern" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Объект Всемирного наследия ЮНЕСКО · Сердце Великого шёлкового пути
+        </div>
+
+        <h1 class="hero-title">
+          Площадь <span>Регистан</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Жемчужина древнего Самарканда в Узбекистане. Уникальный архитектурный ансамбль XV–XVII веков,
+          где соединились наука Восточного Возрождения, зеркальная симметрия «кош» и золотая роспись зодчих.
+        </p>
+
+        <div class="hero-controls">
+          <div class="hero-cta-group">
+            <a href="#madrasahs" class="btn btn-gold">Исследовать 3 медресе</a>
+            <button type="button" class="btn btn-glass" id="heroPresentBtn">📽 Защита проекта (слайды)</button>
+            <a href="#quiz" class="btn btn-outline">Пройти тест</a>
+          </div>
+
+          <div class="lighting-switch" role="group" aria-label="Переключатель освещения Регистана">
+            <button class="light-btn active" data-mode="day" id="btnDayMode">☀️ Днём</button>
+            <button class="light-btn" data-mode="night" id="btnNightMode">🌙 Ночная подсветка</button>
+          </div>
+        </div>
+
+        <div class="hero-panorama-guide" aria-label="Навигация по панораме Регистана">
+          <span class="guide-label">На панораме:</span>
+          <a href="#madrasahs" class="guide-chip" data-jump-tab="ulugbek">← Слева: Медресе Улугбека</a>
+          <a href="#madrasahs" class="guide-chip" data-jump-tab="tilyakori">↑ В центре: Тилля-Кари</a>
+          <a href="#madrasahs" class="guide-chip" data-jump-tab="sherdor">→ Справа: Шердор</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-num">3</span>
+            <span class="stat-label">великих медресе в едином ансамбле</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">1417–1660</span>
+            <span class="stat-label">годы формирования площади</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">«Кош»</span>
+            <span class="stat-label">принцип зеркальной симметрии фасадов</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">2001 г.</span>
+            <span class="stat-label">включение в список ЮНЕСКО</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & ARCHITECTURAL PLAN SECTION -->
+    <section class="section section-light" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Введение в тему</span>
+          <h2>Что такое Регистан и почему он уникален</h2>
+          <p>
+            Слово <strong>«Регистан»</strong> происходит от персидских слов <em>«рег»</em> (песок) и <em>«стан»</em> (место) —
+            буквально <strong>«место, покрытое песком»</strong>. В древности здесь текли каналы и собирались торговцы, ремесленники и жители со всего города.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <div class="info-box">
+              <h3>🏛 Главная площадь Востока</h3>
+              <p>
+                В эпоху Тимуридов и позднее при Шейбанидах и Аштарханидах Регистан был общественным, научным и торговым центром Самарканда.
+                Здесь зачитывали ханские указы, проводили военные смотры, праздновали Навруз и обучали лучших студентов Востока.
+              </p>
+            </div>
+
+            <div class="info-box">
+              <h3>📐 Архитектурный принцип «Кош»</h3>
+              <p>
+                В среднеазиатском зодчестве <strong>«кош»</strong> — это правило, когда два монументальных здания строятся строго напротив друг друга,
+                образуя торжественную ось симметрии. Медресе Шердор было возведено напротив медресе Улугбека спустя два века, а медресе Тилля-Кари замкнуло площадь с севера.
+              </p>
+            </div>
+
+            <div class="glossary-card">
+              <div class="glossary-head">
+                <span class="glossary-kicker">Словарь зодчего</span>
+                <small>Нажмите на термин, чтобы узнать определение</small>
+              </div>
+              <div class="glossary-strip" role="tablist" aria-label="Архитектурные термины">
+                <button type="button" class="term-pill active" data-term="madrasa">Медресе</button>
+                <button type="button" class="term-pill" data-term="peshtak">Пештак</button>
+                <button type="button" class="term-pill" data-term="hujra">Худжра</button>
+                <button type="button" class="term-pill" data-term="kundal">Кундаль</button>
+                <button type="button" class="term-pill" data-term="kosh">Кош</button>
+                <button type="button" class="term-pill" data-term="ayvan">Айван</button>
+                <button type="button" class="term-pill" data-term="majolica">Майолика</button>
+              </div>
+              <div class="glossary-definition" id="glossaryDefinition">
+                <strong id="glossaryTitle">Медресе</strong>
+                <p id="glossaryDesc">Высшее мусульманское учебное заведение средневекового Востока. Здесь студенты жили и изучали математику, астрономию, логику, право, языки и философию.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Интерактивная схема ансамбля -->
+          <div class="square-map-card reveal" aria-label="Интерактивная схема площади Регистан">
+            <div class="map-header">
+              <span class="map-badge">Интерактивная схема</span>
+              <h3>План ансамбля площади</h3>
+              <p>Нажмите на любое медресе на схеме, чтобы увидеть краткую справку</p>
+            </div>
+
+            <div class="registan-diagram">
+              <button class="diagram-building diagram-north active" data-target="tilyakori">
+                <span class="bld-tag">Север · 1646–1660</span>
+                <strong>Тилля-Кари</strong>
+                <small>Медресе и соборная мечеть</small>
+              </button>
+
+              <div class="diagram-middle-row">
+                <button class="diagram-building diagram-west" data-target="ulugbek">
+                  <span class="bld-tag">Запад · 1417–1420</span>
+                  <strong>Улугбек</strong>
+                  <small>Научный центр XV века</small>
+                </button>
+
+                <div class="diagram-plaza">
+                  <span>Площадь<br>Регистан</span>
+                  <small>Ось «Кош» ⟷</small>
+                </div>
+
+                <button class="diagram-building diagram-east" data-target="sherdor">
+                  <span class="bld-tag">Восток · 1619–1636</span>
+                  <strong>Шердор</strong>
+                  <small>«Обитель львов»</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="diagram-preview" id="diagramPreview">
+              <div class="preview-meta">
+                <span id="previewYears">1646–1660 гг.</span>
+                <span id="previewPatron">Заказчик: Ялангтуш Бахадур</span>
+              </div>
+              <h4 id="previewTitle">Медресе Тилля-Кари («Отделанное золотом»)</h4>
+              <p id="previewDesc">
+                Замкнуло композицию площади с северной стороны. Совмещало функции учебного заведения и главной пятничной мечети Самарканда с уникальным позолоченным куполом.
+              </p>
+              <a href="#madrasahs" class="preview-link" id="previewAction">Открыть подробный обзор ↓</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THREE MADRASAHS SECTION -->
+    <section class="section section-dark" id="madrasahs">
+      <div class="container">
+        <div class="section-header section-header-light reveal">
+          <span class="section-kicker">Архитектура ансамбля</span>
+          <h2>Три великих медресе Регистана</h2>
+          <p>Выберите памятник, чтобы изучить его историю, фотографии фасада и внутреннее убранство, или сравните все три здания в таблице.</p>
+        </div>
+
+        <div class="madrasah-tabs reveal" role="tablist" aria-label="Выбор медресе">
+          <button class="tab-btn active" data-tab="ulugbek" role="tab" aria-selected="true">
+            <span class="tab-year">1417–1420</span>
+            <span>Медресе Улугбека</span>
+          </button>
+          <button class="tab-btn" data-tab="sherdor" role="tab" aria-selected="false">
+            <span class="tab-year">1619–1636</span>
+            <span>Медресе Шердор</span>
+          </button>
+          <button class="tab-btn" data-tab="tilyakori" role="tab" aria-selected="false">
+            <span class="tab-year">1646–1660</span>
+            <span>Медресе Тилля-Кари</span>
+          </button>
+          <button class="tab-btn" data-tab="compare" role="tab" aria-selected="false">
+            <span class="tab-year">Таблица</span>
+            <span>Сравнение трёх медресе</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: ULUGBEK -->
+        <div class="tab-panel active" id="panel-ulugbek">
+          <div class="madrasah-layout">
+            <div class="madrasah-photos">
+              <figure class="photo-main">
+                <img src="images/ulugbek-madrasa.jpg" alt="Главный фасад медресе Улугбека на площади Регистан">
+                <figcaption>Главный пештак (портал) медресе Улугбека со звёздчатым орнаментом</figcaption>
+              </figure>
+              <figure class="photo-secondary">
+                <img src="images/ulugbek-courtyard.jpg" alt="Внутренний двор медресе Улугбека">
+                <figcaption>Двухъярусный внутренний двор с худжрами для студентов</figcaption>
+              </figure>
+            </div>
+
+            <div class="madrasah-details">
+              <div class="detail-badges">
+                <span class="badge-gold">Старейшее на площади</span>
+                <span class="badge-teal">Западная сторона</span>
+              </div>
+              <h3>Медресе Улугбека</h3>
+              <p class="lead">
+                Возведено в <strong>1417–1420 годах</strong> по приказу Мирзо Улугбека — великого учёного-астронома и правителя Самарканда.
+                В XV веке это был один из крупнейших и самых престижных университетов мусульманского Востока.
+              </p>
+
+              <div class="facts-grid">
+                <div class="fact-item">
+                  <small>Годы постройки</small>
+                  <strong>1417–1420 гг.</strong>
+                </div>
+                <div class="fact-item">
+                  <small>Основатель</small>
+                  <strong>Мирзо Улугбек</strong>
+                </div>
+                <div class="fact-item">
+                  <small>Высота минаретов</small>
+                  <strong>около 33 метров</strong>
+                </div>
+                <div class="fact-item">
+                  <small>Главные науки</small>
+                  <strong>Астрономия и математика</strong>
+                </div>
+              </div>
+
+              <ul class="feature-list">
+                <li><strong>Звёздное небо на фасаде:</strong> мозаика на тимпане портала изображает звёзды и геометрические созвездия — символ научной страсти Улугбека.</li>
+                <li><strong>Знаменитые лекторы:</strong> здесь преподавали сам Улугбек, великий математик Кази-заде ар-Руми и блестящий астроном Али Кушчи.</li>
+                <li><strong>Четыре айвана и 50 худжр:</strong> в квадратном дворе студенты жили по двое и изучали математику, логику, философию, право и астрономию.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: SHERDOR -->
+        <div class="tab-panel" id="panel-sherdor">
+          <div class="madrasah-layout">
+            <div class="madrasah-photos">
+              <figure class="photo-main">
+                <img src="images/sherdor-madrasa.jpg" alt="Медресе Шердор в Самарканде">
+                <figcaption>Медресе Шердор — зеркальное отражение медресе Улугбека</figcaption>
+              </figure>
+              <figure class="photo-secondary">
+                <img src="images/sherdor-mosaic.jpg" alt="Мозаика с тиграми и солнцем на портале медресе Шердор">
+                <figcaption>Знаменитая мозаика на тимпане: хищники, белые лани и восходящее солнце</figcaption>
+              </figure>
+            </div>
+
+            <div class="madrasah-details">
+              <div class="detail-badges">
+                <span class="badge-gold">Симметрия «Кош»</span>
+                <span class="badge-teal">Восточная сторона</span>
+              </div>
+              <h3>Медресе Шердор («Имеющее львов»)</h3>
+              <p class="lead">
+                Построено спустя два столетия — в <strong>1619–1636 годах</strong> — по воле могущественного хакима Самарканда
+                <strong>Ялангтуша Бахадура</strong>. Архитектор Абдул Джаббар создал его строго напротив медресе Улугбека.
+              </p>
+
+              <div class="facts-grid">
+                <div class="fact-item">
+                  <small>Годы постройки</small>
+                  <strong>1619–1636 гг.</strong>
+                </div>
+                <div class="fact-item">
+                  <small>Заказчик</small>
+                  <strong>Ялангтуш Бахадур</strong>
+                </div>
+                <div class="fact-item">
+                  <small>Зодчий</small>
+                  <strong>Абдул Джаббар</strong>
+                </div>
+                <div class="fact-item">
+                  <small>Символ</small>
+                  <strong>Львы/тигры и солнце</strong>
+                </div>
+              </div>
+
+              <ul class="feature-list">
+                <li><strong>Смелое нарушение канона:</strong> вопреки исламскому запрету изображать живых существ на культовых зданиях, портал украшен золотистыми хищниками (тиграми/львами), преследующими белых ланей под лучами солнца с человеческим ликом.</li>
+                <li><strong>Символ Узбекистана:</strong> этот уникальный солярный сюжет стал визитной карточкой Самарканда и изображён на современной купюре Узбекистана (200 сумов).</li>
+                <li><strong>Ребристые купола:</strong> по бокам от центрального пештака возвышаются два ярко-бирюзовых гофрированных купола.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: TILYAKORI -->
+        <div class="tab-panel" id="panel-tilyakori">
+          <div class="madrasah-layout">
+            <div class="madrasah-photos">
+              <figure class="photo-main">
+                <img src="images/tilyakori-madrasa.jpg" alt="Фасад медресе Тилля-Кари на площади Регистан">
+                <figcaption>Северный фасад ансамбля — медресе Тилля-Кари с широкой аркадой</figcaption>
+              </figure>
+              <figure class="photo-secondary">
+                <img src="images/tilyakori-dome.jpg" alt="Позолоченный купол мечети внутри медресе Тилля-Кари">
+                <figcaption>Роспись «кундаль» с настоящим золотом — иллюзия высокого купола</figcaption>
+              </figure>
+            </div>
+
+            <div class="madrasah-details">
+              <div class="detail-badges">
+                <span class="badge-gold">Отделанное золотом</span>
+                <span class="badge-teal">Северная сторона</span>
+              </div>
+              <h3>Медресе Тилля-Кари</h3>
+              <p class="lead">
+                Построено в <strong>1646–1660 годах</strong> также по инициативе Ялангтуша Бахадура. Это здание завершило
+                П-образный ансамбль Регистана, объединив две противоположные постройки в единую композицию.
+              </p>
+
+              <div class="facts-grid">
+                <div class="fact-item">
+                  <small>Годы постройки</small>
+                  <strong>1646–1660 гг.</strong>
+                </div>
+                <div class="fact-item">
+                  <small>Заказчик</small>
+                  <strong>Ялангтуш Бахадур</strong>
+                </div>
+                <div class="fact-item">
+                  <small>Двойная роль</small>
+                  <strong>Медресе + Соборная мечеть</strong>
+                </div>
+                <div class="fact-item">
+                  <small>Техника декора</small>
+                  <strong>Роспись «Кундаль»</strong>
+                </div>
+              </div>
+
+              <ul class="feature-list">
+                <li><strong>Главная мечеть города:</strong> поскольку старые мечети Самарканда к XVII веку обветшали, Тилля-Кари задумали одновременно как учебное заведение и соборную (пятничную) мечеть.</li>
+                <li><strong>Оптическая иллюзия купола:</strong> потолок зала мечети на самом деле почти плоский, но благодаря мастерской технике «кундаль» и золотым концентрическим узорам кажется бесконечно глубоким и куполообразным.</li>
+                <li><strong>Двухъярусные галереи фасада:</strong> фасад более лёгкий и широкий, чтобы визуально уравновесить массивные башни Улугбека и Шердора.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: COMPARISON TABLE -->
+        <div class="tab-panel" id="panel-compare">
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Характеристика</th>
+                  <th>Медресе Улугбека</th>
+                  <th>Медресе Шердор</th>
+                  <th>Медресе Тилля-Кари</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Годы строительства</strong></td>
+                  <td>1417–1420 гг. (XV век)</td>
+                  <td>1619–1636 гг. (XVII век)</td>
+                  <td>1646–1660 гг. (XVII век)</td>
+                </tr>
+                <tr>
+                  <td><strong>Расположение</strong></td>
+                  <td>Западная сторона площади</td>
+                  <td>Восточная сторона (напротив)</td>
+                  <td>Северная сторона (в центре)</td>
+                </tr>
+                <tr>
+                  <td><strong>Заказчик / Правитель</strong></td>
+                  <td>Мирзо Улугбек</td>
+                  <td>Ялангтуш Бахадур</td>
+                  <td>Ялангтуш Бахадур</td>
+                </tr>
+                <tr>
+                  <td><strong>Перевод названия</strong></td>
+                  <td>В честь основателя (Великого бека)</td>
+                  <td>«Имеющее львов» / «Обитель львов»</td>
+                  <td>«Отделанное золотом» / «Позолоченное»</td>
+                </tr>
+                <tr>
+                  <td><strong>Назначение</strong></td>
+                  <td>Высшее научное и духовное медресе</td>
+                  <td>Крупное медресе, зеркальная пара «кош»</td>
+                  <td>Медресе и главная соборная мечеть города</td>
+                </tr>
+                <tr>
+                  <td><strong>Главная изюминка</strong></td>
+                  <td>Звёздная мозаика, лекции учёных-астрономов</td>
+                  <td>Уникальная мозаика с тиграми, ланями и солнцем</td>
+                  <td>Роскошная позолота «кундаль» и оптический купол</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURAL SECRETS (INTERACTIVE HOTSPOTS) SECTION -->
+    <section class="section section-sand" id="secrets">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Разбор шедевров</span>
+          <h2>Секреты архитектуры в деталях</h2>
+          <p>Выберите памятник и нажимайте на золотые маркеры прямо на фотографии, чтобы раскрыть инженерные и художественные тайны самаркандских мастеров.</p>
+        </div>
+
+        <div class="secrets-switcher reveal" role="tablist" aria-label="Выбор шедевра для разбора">
+          <button type="button" class="secret-tab active" data-secret="ulugbek">✦ Звёздный портал Улугбека</button>
+          <button type="button" class="secret-tab" data-secret="sherdor">✦ Загадка мозаики Шердора</button>
+          <button type="button" class="secret-tab" data-secret="tilyakori">✦ Иллюзия купола Тилля-Кари</button>
+        </div>
+
+        <div class="secrets-stage reveal">
+          <div class="hotspot-frame" id="hotspotFrame">
+            <img src="images/ulugbek-madrasa.jpg" alt="Архитектурные детали медресе Улугбека" id="secretImg">
+            <div class="hotspot-pins" id="hotspotPins"></div>
+          </div>
+
+          <div class="secret-info-panel">
+            <span class="secret-eyebrow" id="secretEyebrow">Медресе Улугбека · 1417–1420 гг.</span>
+            <h3 id="secretTitle">Символ науки на главном портале</h3>
+            <p class="secret-summary" id="secretSummary">Нажмите на любую цифру на фотографии или выберите пункт ниже, чтобы изучить архитектурный секрет.</p>
+
+            <div class="secret-points" id="secretPoints"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIOGRAPHIES SECTION -->
+    <section class="section section-cream" id="biographies">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Люди, создавшие историю</span>
+          <h2>Биографии великих личностей</h2>
+          <p>
+            За голубыми куполами Регистана стоят судьбы выдающихся правителей, полководцев и учёных.
+            Нажмите на любую карточку, чтобы прочитать полную биографию для выступления.
+          </p>
+        </div>
+
+        <div class="bio-grid">
+          <!-- BIO 1: ULUGBEK -->
+          <article class="bio-card reveal" data-bio="ulugbek">
+            <div class="bio-img-wrap">
+              <img src="images/statue-ulugbek.jpg" alt="Памятник Мирзо Улугбеку в Самарканде">
+              <span class="bio-years">1394–1449</span>
+            </div>
+            <div class="bio-body">
+              <span class="bio-role">Учёный-астроном · Правитель Самарканда</span>
+              <h3>Мирзо Улугбек</h3>
+              <p>
+                Внук великого Амира Тимура, прославившийся не войнами, а наукой. Построил в 1417–1420 гг. первое медресе на Регистане и легендарную обсерваторию, составив самый точный каталог звёзд своего времени.
+              </p>
+              <button class="btn-bio" data-bio="ulugbek">Читать полную биографию →</button>
+            </div>
+          </article>
+
+          <!-- BIO 2: YALANGTUSH -->
+          <article class="bio-card reveal" data-bio="yalangtush">
+            <div class="bio-img-wrap">
+              <img src="images/sherdor-madrasa.jpg" alt="Медресе Шердор, построенное Ялангтушем Бахадуром">
+              <span class="bio-years">1576–1656</span>
+            </div>
+            <div class="bio-body">
+              <span class="bio-role">Полководец · Хаким Самарканда</span>
+              <h3>Ялангтуш Бахадур</h3>
+              <p>
+                Выдающийся государственный деятель и меценат из рода алчин. Спустя 200 лет после Улугбека именно он подарил Регистану два шедевра — медресе Шердор и Тилля-Кари, завершив облик площади.
+              </p>
+              <button class="btn-bio" data-bio="yalangtush">Читать полную биографию →</button>
+            </div>
+          </article>
+
+          <!-- BIO 3: AMIR TEMUR -->
+          <article class="bio-card reveal" data-bio="temur">
+            <div class="bio-img-wrap">
+              <img src="images/statue-temur.jpg" alt="Памятник Амиру Тимуру в Самарканде">
+              <span class="bio-years">1336–1405</span>
+            </div>
+            <div class="bio-body">
+              <span class="bio-role">Основатель державы Тимуридов</span>
+              <h3>Амир Тимур (Тамерлан)</h3>
+              <p>
+                Создатель могущественной империи со столицей в Самарканде. Собрал в городе лучших зодчих и мастеров Востока, превратив Самарканд в «Зеркало мира» и заложив фундамент эпохи Тимуридского Возрождения.
+              </p>
+              <button class="btn-bio" data-bio="temur">Читать полную биографию →</button>
+            </div>
+          </article>
+
+          <!-- BIO 4: ALI QUSHJI -->
+          <article class="bio-card reveal" data-bio="qushji">
+            <div class="bio-img-wrap">
+              <img src="images/ali-qushchi.jpg" alt="Портрет астронома Али Кушчи">
+              <span class="bio-years">1403–1474</span>
+            </div>
+            <div class="bio-body">
+              <span class="bio-role">Математик и астроном · Профессор медресе</span>
+              <h3>Али Кушчи</h3>
+              <p>
+                Любимый ученик и сподвижник Мирзо Улугбека. Преподавал точные науки в медресе на Регистане, руководил обсерваторией и спас знаменитые звёздные таблицы «Зиджи Гурагани» для мировой науки.
+              </p>
+              <button class="btn-bio" data-bio="qushji">Читать полную биографию →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE SECTION -->
+    <section class="section section-light" id="timeline">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Сквозь столетия</span>
+          <h2>Хронология площади Регистан</h2>
+          <p>От торгового перекрёстка Великого шёлкового пути до символа всего Узбекистана.</p>
+        </div>
+
+        <div class="timeline-list">
+          <div class="timeline-item reveal">
+            <div class="timeline-year">XIV в.</div>
+            <div class="timeline-card">
+              <h3>Столица Амира Тимура и пересечение дорог</h3>
+              <p>В правление Амира Тимура Самарканд становится столицей огромной империи. На месте будущего Регистана сходятся шесть главных магистралей города и работают оживлённые базары.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-year">1417–1420</div>
+            <div class="timeline-card">
+              <h3>Строительство медресе Улугбека</h3>
+              <p>По приказу Мирзо Улугбека возводится первое монументальное медресе на западной стороне площади. Рядом строятся ханака, караван-сарай и бани — площадь обретает парадный облик.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-year">1619–1636</div>
+            <div class="timeline-card">
+              <h3>Рождение медресе Шердор</h3>
+              <p>Правитель Самарканда Ялангтуш Бахадур заказывает строительство медресе напротив творения Улугбека по принципу «кош». Появляется знаменитая мозаика со львами и солнцем.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-year">1646–1660</div>
+            <div class="timeline-card">
+              <h3>Завершение ансамбля — медресе Тилля-Кари</h3>
+              <p>Ялангтуш Бахадур возводит северное медресе с главной пятничной мечетью. Роскошная позолота «кундаль» внутри зала завершает классический треугольный ансамбль Регистана.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-year">XX век</div>
+            <div class="timeline-card">
+              <h3>Масштабная реставрация и выпрямление минаретов</h3>
+              <p>Инженеры и мастера Узбекистана спасают древние стены: восстанавливают утраченную майолику, укрепляют фундаменты и инженерным способом выпрямляют наклонившиеся от землетрясений минареты.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-year">2001 г.</div>
+            <div class="timeline-card">
+              <h3>Признание ЮНЕСКО</h3>
+              <p>Ансамбль площади Регистан в составе комплекса «Самарканд — перекрёсток культур» включён в Список Всемирного наследия ЮНЕСКО и сегодня принимает сотни тысяч гостей со всего мира.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHOTO GALLERY SECTION -->
+    <section class="section section-dark" id="gallery">
+      <div class="container">
+        <div class="section-header section-header-light reveal">
+          <span class="section-kicker">Визуальное путешествие</span>
+          <h2>Фотогалерея Регистана</h2>
+          <p>Нажмите на любую фотографию, чтобы открыть её в полноэкранном режиме и рассмотреть детали.</p>
+        </div>
+
+        <div class="gallery-filters reveal" role="group" aria-label="Фильтр фотографий">
+          <button class="filter-btn active" data-filter="all">Все фото</button>
+          <button class="filter-btn" data-filter="panorama">Панорамы</button>
+          <button class="filter-btn" data-filter="architecture">Медресе и детали</button>
+          <button class="filter-btn" data-filter="people">Личности</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <figure class="gallery-item wide" data-category="panorama" data-title="Панорама площади Регистан днём" data-caption="Слева направо: медресе Улугбека, медресе Тилля-Кари и медресе Шердор.">
+            <img src="images/registan-day.jpg" alt="Панорама площади Регистан днём" loading="lazy">
+            <figcaption>
+              <strong>Панорама Регистана днём</strong>
+              <span>Единый ансамбль XV–XVII вв.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="panorama" data-title="Ночная подсветка площади Регистан" data-caption="Вечером монументальные фасады подсвечиваются золотыми и бирюзовыми прожекторами.">
+            <img src="images/registan-night.jpg" alt="Ночная подсветка площади Регистан" loading="lazy">
+            <figcaption>
+              <strong>Ночной Регистан</strong>
+              <span>Праздничная иллюминация</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="architecture" data-title="Медресе Улугбека (1417–1420)" data-caption="Старейшее здание ансамбля с высоким пештаком и четырьмя минаретами.">
+            <img src="images/ulugbek-madrasa.jpg" alt="Медресе Улугбека" loading="lazy">
+            <figcaption>
+              <strong>Медресе Улугбека</strong>
+              <span>Западная сторона · 1417–1420 гг.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item wide" data-category="architecture" data-title="Внутренний двор медресе Улугбека" data-caption="В двухэтажных кельях-худжрах жили студенты, изучавшие астрономию и математику.">
+            <img src="images/ulugbek-courtyard.jpg" alt="Внутренний двор медресе Улугбека" loading="lazy">
+            <figcaption>
+              <strong>Двор медресе Улугбека</strong>
+              <span>Учебные аудитории и худжры</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="architecture" data-title="Медресе Шердор (1619–1636)" data-caption="Построено Ялангтушем Бахадуром напротив медресе Улугбека по принципу «кош».">
+            <img src="images/sherdor-madrasa.jpg" alt="Медресе Шердор" loading="lazy">
+            <figcaption>
+              <strong>Медресе Шердор</strong>
+              <span>Восточная сторона · 1619–1636 гг.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="architecture" data-title="Мозаика со львами и солнцем на Шердоре" data-caption="Знаменитое изображение хищников, белых ланей и восходящего солнца над аркой.">
+            <img src="images/sherdor-mosaic.jpg" alt="Мозаика на тимпане медресе Шердор" loading="lazy">
+            <figcaption>
+              <strong>Мозаика Шердора</strong>
+              <span>Уникальный солярный сюжет</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="architecture" data-title="Медресе Тилля-Кари (1646–1660)" data-caption="Северное здание, замкнувшее площадь. Служило медресе и соборной мечетью.">
+            <img src="images/tilyakori-madrasa.jpg" alt="Медресе Тилля-Кари" loading="lazy">
+            <figcaption>
+              <strong>Медресе Тилля-Кари</strong>
+              <span>Северная сторона · 1646–1660 гг.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item wide" data-category="architecture" data-title="Золотой купол Тилля-Кари" data-caption="Интерьер мечети покрыт позолоченной росписью «кундаль», создающей иллюзию глубины.">
+            <img src="images/tilyakori-dome.jpg" alt="Золотой купол внутри медресе Тилля-Кари" loading="lazy">
+            <figcaption>
+              <strong>Купол «Кундаль»</strong>
+              <span>Отделка листовым золотом</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="people" data-title="Памятник Мирзо Улугбеку в Самарканде" data-caption="Великий учёный-астроном и создатель первого медресе на Регистане (1394–1449).">
+            <img src="images/statue-ulugbek.jpg" alt="Памятник Мирзо Улугбеку" loading="lazy">
+            <figcaption>
+              <strong>Мирзо Улугбек</strong>
+              <span>Правитель и астроном</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="people" data-title="Исторический портрет Мирзо Улугбека" data-caption="Изображение великого правителя эпохи Тимуридского Возрождения.">
+            <img src="images/portrait-ulugbek.jpg" alt="Портрет Мирзо Улугбека" loading="lazy">
+            <figcaption>
+              <strong>Портрет Улугбека</strong>
+              <span>Эпоха Восточного Возрождения</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="people" data-title="Памятник Амиру Тимуру в Самарканде" data-caption="Основатель державы Тимуридов, сделавший Самарканд столицей своей империи.">
+            <img src="images/statue-temur.jpg" alt="Памятник Амиру Тимуру" loading="lazy">
+            <figcaption>
+              <strong>Амир Тимур</strong>
+              <span>Основатель династии Тимуридов</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="people" data-title="Астроном и математик Али Кушчи" data-caption="Ученик Улугбека, преподававший в медресе на Регистане и спасший каталог «Зиджи Гурагани».">
+            <img src="images/ali-qushchi.jpg" alt="Портрет астронома Али Кушчи" loading="lazy">
+            <figcaption>
+              <strong>Али Кушчи</strong>
+              <span>Профессор медресе Улугбека</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ SECTION -->
+    <section class="section section-cream" id="quiz">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Проверка знаний</span>
+          <h2>Мини-викторина по теме «Регистан»</h2>
+          <p>Ответьте на 10 вопросов по архитектуре, терминам и биографиям, чтобы закрепить материал контрольной работы.</p>
+        </div>
+
+        <div class="quiz-box reveal" id="quizBox">
+          <div class="quiz-top">
+            <span class="quiz-progress-text" id="quizProgressText">Вопрос 1 из 10</span>
+            <div class="quiz-badges">
+              <span class="quiz-best-badge" id="quizBestBadge">Рекорд: 0/10</span>
+              <span class="quiz-score-badge" id="quizScoreBadge">Баллы: 0</span>
+            </div>
+          </div>
+          <div class="quiz-bar">
+            <div class="quiz-bar-fill" id="quizBarFill"></div>
+          </div>
+
+          <div id="quizBody">
+            <h3 class="quiz-question" id="quizQuestion">Загрузка вопроса...</h3>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="quiz-feedback" id="quizFeedback" hidden></div>
+            <div class="quiz-actions">
+              <button class="btn btn-gold" id="quizNextBtn" hidden>Следующий вопрос →</button>
+            </div>
+          </div>
+
+          <div id="quizResult" class="quiz-result" hidden>
+            <div class="result-medal" id="resultMedal">🏆</div>
+            <h3 id="resultTitle">Отличный результат!</h3>
+            <p id="resultText"></p>
+            <div class="quiz-review" id="quizReview"></div>
+            <button class="btn btn-gold" id="quizRestartBtn">Пройти викторину ещё раз</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER / PROJECT PASSPORT -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <div class="brand footer-brand">
+          <span class="brand-emblem">✦</span>
+          <span class="brand-text">
+            <strong>РЕГИСТАН · САМАРКАНД</strong>
+            <small>Учебный проект / Контрольная работа</small>
+          </span>
+        </div>
+        <p>
+          Площадь Регистан — национальная гордость Узбекистана и выдающийся памятник мировой культуры,
+          объединивший научный гений Мирзо Улугбека и градостроительный размах Ялангтуша Бахадура.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Разделы проекта</h4>
+        <a href="#about">О площади и принцип «Кош»</a>
+        <a href="#madrasahs">Три медресе ансамбля</a>
+        <a href="#secrets">Секреты архитектуры</a>
+        <a href="#biographies">Биографии личностей</a>
+        <a href="#timeline">Хронология событий</a>
+        <a href="#gallery">Фотогалерея</a>
+        <a href="#quiz">Мини-викторина</a>
+      </div>
+
+      <div class="footer-summary">
+        <h4>Вывод контрольной работы</h4>
+        <p>
+          Изучение Регистана показывает, что в XV–XVII веках Самарканд был не просто торговым узлом Великого шёлкового пути,
+          а одним из мировых центров архитектуры, математики и астрономии.
+        </p>
+        <a href="#top" class="back-to-top">↑ Вернуться в начало</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>Создано для контрольной работы по теме «Регистан (Самарканд, Узбекистан)»</span>
+        <span>Фотоматериалы: Wikimedia Commons (локальная копия)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BIOGRAPHY MODAL -->
+  <div class="modal-backdrop" id="bioModal" hidden role="dialog" aria-modal="true" aria-labelledby="bioModalTitle">
+    <div class="modal-dialog">
+      <button class="modal-close" id="bioModalClose" aria-label="Закрыть биографию">✕</button>
+      <div class="modal-content-grid">
+        <div class="modal-photo-col">
+          <img id="bioModalImg" src="" alt="">
+          <div class="modal-years-pill" id="bioModalYears"></div>
+        </div>
+        <div class="modal-text-col">
+          <span class="modal-role" id="bioModalRole"></span>
+          <h3 id="bioModalTitle"></h3>
+          <div class="modal-bio-body" id="bioModalBody"></div>
+          <div class="modal-registan-link">
+            <strong>Связь с Регистаном:</strong>
+            <p id="bioModalRegistan"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть просмотр">✕</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Предыдущее фото">‹</button>
+    <div class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="">
+      <div class="lightbox-caption">
+        <h4 id="lightboxTitle"></h4>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Следующее фото">›</button>
+  </div>
+
+  <!-- PRESENTATION MODE MODAL (FOR CLASSROOM DEFENSE) -->
+  <div class="presentation-overlay" id="presentationModal" hidden role="dialog" aria-modal="true" aria-labelledby="slideTitle">
+    <div class="presentation-topbar">
+      <div class="presentation-brand">
+        <span>✦</span>
+        <strong>Защита проекта · Площадь Регистан</strong>
+      </div>
+      <div class="presentation-controls">
+        <span class="slide-counter" id="slideCounter">Слайд 1 / 7</span>
+        <button type="button" class="btn-icon" id="presentationClose" aria-label="Закрыть презентацию">✕ Выйти (Esc)</button>
+      </div>
+    </div>
+
+    <div class="presentation-stage">
+      <button type="button" class="slide-arrow slide-prev" id="slidePrev" aria-label="Предыдущий слайд">‹</button>
+
+      <article class="slide-card" id="slideCard">
+        <div class="slide-media">
+          <img id="slideImg" src="images/registan-day.jpg" alt="">
+          <span class="slide-badge" id="slideBadge">Слайд 1</span>
+        </div>
+        <div class="slide-content">
+          <span class="slide-kicker" id="slideKicker"></span>
+          <h2 id="slideTitle"></h2>
+          <p class="slide-lead" id="slideLead"></p>
+          <ul class="slide-bullets" id="slideBullets"></ul>
+          <div class="slide-speaker-note" id="slideNote"></div>
+        </div>
+      </article>
+
+      <button type="button" class="slide-arrow slide-next" id="slideNext" aria-label="Следующий слайд">›</button>
+    </div>
+
+    <div class="presentation-dots" id="slideDots" aria-label="Индикатор слайдов"></div>
+  </div>
+
+  <!-- FLOATING BACK TO TOP -->
+  <button type="button" class="floating-top" id="floatingTop" aria-label="Наверх" title="Наверх">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
